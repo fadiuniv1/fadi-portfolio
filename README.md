@@ -58,4 +58,4 @@ Pushes to `main` are published by GitHub Pages at the URL above. There is no CI 
 When a project is added, removed or published, update `index.html` in three places:
 the stats row, the project cards, and the links. Keep the "Only my own work is listed here"
 promise true. Check npm versions with `npm view <package> version` before writing a version
-into a card.
+into a card, and leave exact test counts out of the cards — they go stale after every release.
