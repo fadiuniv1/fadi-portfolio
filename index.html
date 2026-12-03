@@ -27,12 +27,15 @@
     <main id="main">
 
         <!-- Navigation -->
-        <header class="flex justify-between items-center py-8">
+        <header class="flex flex-wrap justify-between items-center py-8">
             <a href="#top" class="text-2xl font-bold text-white">
                 <span class="highlight">&lt;</span>Fadi<span class="highlight">/&gt;</span>
             </a>
-            <nav class="hidden md:block">
-                <ul class="flex space-x-6 text-sm">
+            <button id="menuToggle" type="button" class="md:hidden text-white text-2xl" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+            <nav id="site-nav" class="hidden md:block w-full md:w-auto mt-4 md:mt-0">
+                <ul class="flex flex-col md:flex-row gap-3 md:gap-6 text-sm">
                     <li><a href="#about" class="nav-link">About</a></li>
                     <li><a href="#projects" class="nav-link">Projects</a></li>
                     <li><a href="#skills" class="nav-link">Skills</a></li>
@@ -112,20 +115,20 @@
             <h2 class="section-title">Projects</h2>
             <p class="mb-6 max-w-2xl">Only my own work is listed here. Projects I fork to study are credited to their original authors and are not presented as mine.</p>
             <div class="flex flex-wrap gap-3 mb-8" id="project-filters">
-                <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="tools">Tools</button>
-                <button class="filter-btn" data-filter="systems">Systems</button>
-                <button class="filter-btn" data-filter="mobile">Mobile</button>
-                <button class="filter-btn" data-filter="infra">Infrastructure</button>
+                <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+                <button class="filter-btn" data-filter="tools" aria-pressed="false">Tools</button>
+                <button class="filter-btn" data-filter="systems" aria-pressed="false">Systems</button>
+                <button class="filter-btn" data-filter="mobile" aria-pressed="false">Mobile</button>
+                <button class="filter-btn" data-filter="infra" aria-pressed="false">Infrastructure</button>
             </div>
             <div class="grid md:grid-cols-2 gap-6" id="project-grid">
 
                 <article class="project-card tools" data-category="tools">
                     <div class="flex justify-between items-start mb-3">
                         <h3 class="project-title">contextpack</h3>
-                        <span class="tag">npm v0.2.0</span>
+                        <span class="tag">npm v0.7.2</span>
                     </div>
-                    <p class="mb-4">A zero-dependency CLI that packs a repository into a token-budgeted Markdown file for LLMs. Reserves headroom for the answer, caps oversized files and turns them into structural outlines instead of dropping them. 43 tests passing.</p>
+                    <p class="mb-4">A zero-dependency CLI that packs a repository into a token-budgeted Markdown file for LLMs. Reserves headroom for the answer, caps oversized files and turns them into structural outlines instead of dropping them.</p>
                     <div class="project-links">
                         <a href="https://github.com/fadiuniv1/contextpack" target="_blank" rel="noopener">GitHub <i class="fas fa-arrow-up-right-from-square"></i></a>
                         <a href="https://www.npmjs.com/package/contextpack-cli" target="_blank" rel="noopener">npm <i class="fas fa-arrow-up-right-from-square"></i></a>
@@ -148,7 +151,7 @@
                         <h3 class="project-title">MY Local AI</h3>
                         <span class="tag">Kotlin · Compose</span>
                     </div>
-                    <p class="mb-4">A Jetpack Compose Android client for the bridge. Live token streaming, inline tool activity, session continuity, prompt queue, file browser, diff cards, offline reconnect, and full Hebrew/Arabic RTL UI. 30 unit tests passing.</p>
+                    <p class="mb-4">A Jetpack Compose Android client for the bridge. Live token streaming, inline tool activity, session continuity, prompt queue, file browser, diff cards, offline reconnect, and full Hebrew/Arabic RTL UI.</p>
                     <div class="project-links">
                         <a href="https://github.com/fadiuniv1/MY_local_AI_project_public" target="_blank" rel="noopener">GitHub <i class="fas fa-arrow-up-right-from-square"></i></a>
                     </div>
@@ -248,13 +251,13 @@
                 <details class="note">
                     <summary>Stop filling the context window to the last token</summary>
                     <p>A prompt that consumes the entire window leaves the model nowhere to answer. I changed contextpack to reserve 12% for the question and response, cap any single file at 25% of the usable budget, and show a structural outline instead of dropping oversized files. The result is a usable prompt, not a full window of raw text.</p>
-                    <a href="https://www.npmjs.com/package/contextpack-cli" target="_blank" rel="noopener">contextpack v0.2.0 <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                    <a href="https://www.npmjs.com/package/contextpack-cli" target="_blank" rel="noopener">contextpack v0.7.2 <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
                 </details>
 
                 <details class="note">
                     <summary>GitHub badges are not a hiring signal</summary>
                     <p>YOLO means you merged a PR without review. Quickdraw means you closed an issue within five minutes. Funny badges, but not the signal I want to send. The lesson: speed is easy, judgement isn't. Every PR gets a reader, every tool gets a test, every issue stays open 24 hours before I close it.</p>
-                    <a href="https://x.com/Snow2Master/status/2126071534137823734" target="_blank" rel="noopener">Original post <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                    <a href="https://x.com/Snow2Master" target="_blank" rel="noopener">More posts on X <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
                 </details>
 
                 <details class="note">
@@ -295,12 +298,12 @@
         <footer class="py-8 text-sm border-t border-[#112240]">
             <div class="flex flex-wrap justify-between gap-4">
                 <span>© <span id="year"></span> Fadi Abu Saleh</span>
-                <span>Built with plain HTML, CSS and JavaScript.</span>
+                <span>Built with HTML, CSS, JavaScript, Tailwind and Font Awesome.</span>
             </div>
         </footer>
 
     </main>
     </div>
-    <script src="script.js?v=3"></script>
+    <script src="script.js?v=4"></script>
 </body>
 </html>

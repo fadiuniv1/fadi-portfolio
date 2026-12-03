@@ -39,7 +39,7 @@ should keep a link to the original post.
 
 ## Local preview
 
-No build step and no dependencies:
+No build step. Tailwind and Font Awesome load from CDNs:
 
 ~~~bash
 git clone https://github.com/fadiuniv1/fadi-portfolio.git
@@ -51,11 +51,12 @@ Open http://localhost:8000.
 
 ## Deployment
 
-Pushes to `main` are published by GitHub Pages at the URL above. There is no CI step.
+Pushes to `main` are published by GitHub Pages at the URL above. A GitHub Actions
+link-check workflow also runs on pushes and pull requests; there is no build step.
 
 ## Keeping it accurate
 
 When a project is added, removed or published, update `index.html` in three places:
 the stats row, the project cards, and the links. Keep the "Only my own work is listed here"
 promise true. Check npm versions with `npm view <package> version` before writing a version
-into a card.
+into a card, and leave exact test counts out of the cards — they go stale after every release.
