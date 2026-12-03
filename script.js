@@ -52,6 +52,27 @@ document.addEventListener('DOMContentLoaded', () => {
         sections.forEach((section) => observer.observe(section));
     }
 
+    // Mobile navigation
+    const menuToggle = document.getElementById('menuToggle');
+    const siteNav = document.getElementById('site-nav');
+    if (menuToggle && siteNav) {
+        const setMenuState = (open) => {
+            siteNav.classList.toggle('hidden', !open);
+            menuToggle.setAttribute('aria-expanded', String(open));
+            menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+        };
+        menuToggle.addEventListener('click', () => {
+            setMenuState(siteNav.classList.contains('hidden'));
+        });
+        siteNav.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', () => {
+                if (window.matchMedia('(max-width: 767px)').matches) {
+                    setMenuState(false);
+                }
+            });
+        });
+    }
+
     // Smooth anchor scrolling
     document.querySelectorAll('a[href^="#"]').forEach((link) => {
         link.addEventListener('click', (event) => {
@@ -68,7 +89,10 @@ document.addEventListener('DOMContentLoaded', () => {
     buttons.forEach((button) => {
         button.addEventListener('click', () => {
             const filter = button.dataset.filter;
-            buttons.forEach((btn) => btn.classList.toggle('active', btn === button));
+            buttons.forEach((btn) => {
+                btn.classList.toggle('active', btn === button);
+                btn.setAttribute('aria-pressed', String(btn === button));
+            });
             cards.forEach((card) => {
                 card.hidden = filter !== 'all' && card.dataset.category !== filter;
             });
